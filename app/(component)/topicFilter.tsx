@@ -1,14 +1,19 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { TOPICS, type SelectedTopic } from "../data/topics";
+import type { SelectedTopic, Topic } from "../data/topics";
 
 type TopicFilterProps = {
+  topics: Topic[];
   selectedTopic: SelectedTopic;
   basePath: string;
 };
 
-export default function TopicFilter({ selectedTopic, basePath }: TopicFilterProps) {
+export default function TopicFilter({
+  topics,
+  selectedTopic,
+  basePath,
+}: TopicFilterProps) {
   const router = useRouter();
 
   const buttonClass = (isActive: boolean) =>
@@ -37,7 +42,7 @@ export default function TopicFilter({ selectedTopic, basePath }: TopicFilterProp
       >
         All
       </button>
-      {TOPICS.map((topic) => {
+      {topics.map((topic) => {
         const isActive = selectedTopic === topic.slug;
 
         return (

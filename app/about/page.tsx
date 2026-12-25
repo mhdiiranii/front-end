@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import TopicCard from "../(component)/topicCard";
+import { getTopics } from "../data/topics";
 
 export const metadata: Metadata = {
   title: "About",
@@ -27,7 +28,9 @@ const editorialPrinciples = [
   },
 ];
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const topics = await getTopics();
+
   return (
     <main className="w-full px-4 pb-16 pt-8">
       <nav className="paragraph mb-8 flex items-center gap-2" aria-label="Breadcrumb">
@@ -88,7 +91,7 @@ export default function AboutPage() {
             interests.
           </p>
         </div>
-        <TopicCard />
+        <TopicCard topics={topics} />
       </section>
 
       <section className="mb-14" aria-labelledby="editorial-principles-title">

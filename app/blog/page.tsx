@@ -12,7 +12,7 @@ import {
   formatPublishedDate,
   getStoriesByTopic,
 } from "../data/blogs";
-import { getSelectedTopic, getTopicLabel, TOPICS } from "../data/topics";
+import { getSelectedTopic, getTopicLabel, getTopics } from "../data/topics";
 
 export const metadata: Metadata = {
   title: "Blog",
@@ -25,8 +25,9 @@ async function BlogResults({
   searchParams: PageProps<"/blog">["searchParams"];
 }) {
   const params = await searchParams;
-  const selectedTopic = getSelectedTopic(params.topic);
-  const activeTopic = TOPICS.find((topic) => topic.slug === selectedTopic);
+  const topics = await getTopics();
+  const selectedTopic = getSelectedTopic(params.topic, topics);
+  const activeTopic = topics.find((topic) => topic.slug === selectedTopic);
   const visibleStories = getStoriesByTopic(selectedTopic);
   const showFeaturedStory =
     selectedTopic === "all" || FEATURED_STORY.topics.includes(selectedTopic);
@@ -76,7 +77,11 @@ async function BlogResults({
         >
           Filter by Topic
         </h2>
-        <TopicFilter selectedTopic={selectedTopic} basePath="/blog" />
+        <TopicFilter
+          topics={topics}
+          selectedTopic={selectedTopic}
+          basePath="/blog"
+        />
       </section>
 
       <section aria-labelledby="stories-list-title">

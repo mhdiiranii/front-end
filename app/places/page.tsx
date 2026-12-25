@@ -6,7 +6,7 @@ import ListingSkeleton from "../(component)/listingSkeleton";
 import PlaceCard from "../(component)/placeCard";
 import TopicFilter from "../(component)/topicFilter";
 import { getPlacesByTopic } from "../data/places";
-import { getSelectedTopic, TOPICS } from "../data/topics";
+import { getSelectedTopic, getTopics } from "../data/topics";
 
 export const metadata: Metadata = {
   title: "Explore Places",
@@ -20,8 +20,9 @@ async function PlacesResults({
   searchParams: PageProps<"/places">["searchParams"];
 }) {
   const params = await searchParams;
-  const selectedTopic = getSelectedTopic(params.topic);
-  const activeTopic = TOPICS.find((topic) => topic.slug === selectedTopic);
+  const topics = await getTopics();
+  const selectedTopic = getSelectedTopic(params.topic, topics);
+  const activeTopic = topics.find((topic) => topic.slug === selectedTopic);
   const visiblePlaces = getPlacesByTopic(selectedTopic);
 
   return (
@@ -33,7 +34,11 @@ async function PlacesResults({
         >
           Filter by Topic
         </h2>
-        <TopicFilter selectedTopic={selectedTopic} basePath="/places" />
+        <TopicFilter
+          topics={topics}
+          selectedTopic={selectedTopic}
+          basePath="/places"
+        />
       </section>
 
       <section aria-labelledby="places-list-title">

@@ -6,10 +6,13 @@ import PlaceCard from "../(component)/placeCard";
 import TopicCard from "../(component)/topicCard";
 import { BLOGS, FEATURED_STORY, LATEST_STORIES } from "../data/blogs";
 import { FEATURED_PLACES } from "../data/places";
+import { getTopics } from "../data/topics";
 
 const featuredStories = BLOGS.filter((story) => story.isFeatured);
 
-export default function Home() {
+export default async function Home() {
+  const topics = await getTopics();
+
   return (
     <main className="flex w-full flex-col gap-14 px-4 pb-16 pt-8">
       <section
@@ -52,7 +55,7 @@ export default function Home() {
           </h2>
           <p className="paragraph">Choose a topic to explore</p>
         </div>
-        <TopicCard />
+        <TopicCard topics={topics} />
       </section>
 
       <section className="flex flex-col gap-6" aria-labelledby="featured-places-title">

@@ -1,18 +1,22 @@
 import Image from "next/image";
 import Link from "next/link";
-import { TOPICS } from "../data/topics";
+import type { Topic } from "../data/topics";
 
-export default function TopicCard() {
+type TopicCardProps = {
+  topics: Topic[];
+};
+
+export default function TopicCard({ topics }: TopicCardProps) {
   return (
     <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-      {TOPICS.map((topic) => (
+      {topics.map((topic) => (
         <Link
           key={topic.slug}
           href={`/places?topic=${topic.slug}`}
           className="topicCard overflow-hidden rounded-2xl border border-stone transition-shadow hover:shadow-md"
         >
           <Image
-            src="/home/Hero.webp"
+            src={topic.image}
             width={1000}
             height={700}
             alt={`${topic.label} in Iran`}

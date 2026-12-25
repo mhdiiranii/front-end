@@ -1,9 +1,13 @@
 import Link from "next/link";
 import { NAV_LINKS } from "../data/navigation";
-import { TOPICS } from "../data/topics";
+import type { Topic } from "../data/topics";
 import Logo from "./logo";
 
-export default function Footer() {
+type FooterProps = {
+  topics: Topic[];
+};
+
+export default function Footer({ topics }: FooterProps) {
   return (
     <footer className="container mx-auto w-full px-4 pb-8" aria-label="Site footer">
       <div className="grid gap-10 border-b border-stone py-10 md:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_1.2fr]">
@@ -41,7 +45,7 @@ export default function Footer() {
             Topics
           </h2>
           <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {TOPICS.map((topic) => (
+            {topics.map((topic) => (
               <li key={topic.slug}>
                 <Link
                   className="font-sans text-p underline-offset-4 transition-colors hover:text-head hover:underline"
