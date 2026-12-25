@@ -1,17 +1,27 @@
 import Image from "next/image";
 import Link from "next/link";
 import BlogCard from "../(component)/blogCard";
+import EmptyState from "../(component)/emptyState";
 import LatestCard from "../(component)/latestCard";
 import PlaceCard from "../(component)/placeCard";
 import TopicCard from "../(component)/topicCard";
-import { BLOGS, FEATURED_STORY, LATEST_STORIES } from "../data/blogs";
-import { FEATURED_PLACES } from "../data/places";
-import { getTopics } from "../data/topics";
-
-const featuredStories = BLOGS.filter((story) => story.isFeatured);
+import { getArticles } from "../modules/articles";
+import { getPlaces } from "../modules/places";
+import { getTopics } from "../modules/topics";
 
 export default async function Home() {
-  const topics = await getTopics();
+  const [topics, places, articles] = await Promise.all([
+    getTopics(),
+    getPlaces(),
+    getArticles(),
+  ]);
+
+  const featuredPlaces = places.filter((place) => place.isFeatured);
+  const featuredStories = articles.filter((article) => article.isFeatured);
+  const latestStories = articles
+    .filter((article) => !article.isFeatured)
+    .slice(0, 3);
+  const heroStory = featuredStories[0];
 
   return (
     <main className="flex w-full flex-col gap-14 px-4 pb-16 pt-8">
@@ -41,8 +51,12 @@ export default async function Home() {
               Explore the landscapes, history, myths, literature, and people
               that shape Iran.
             </p>
-            <Link className="button mt-2" href={`/blog/${FEATURED_STORY.slug}`}>
-              Read the Story <span aria-hidden="true">→</span>
+            <Link
+              className="button mt-2"
+              href={heroStory ? `/blog/${heroStory.slug}` : "/places"}
+            >
+              {heroStory ? "Read the Story" : "Explore Places"}{" "}
+              <span aria-hidden="true">→</span>
             </Link>
           </div>
         </div>
@@ -67,11 +81,23 @@ export default async function Home() {
             View All Places
           </Link>
         </div>
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {FEATURED_PLACES.map((place) => (
-            <PlaceCard key={place.slug} place={place} />
-          ))}
-        </div>
+        {featuredPlaces.length > 0 ? (
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {featuredPlaces.map((place) => (
+              <PlaceCard key={place.slug} place={place} />
+            ))}
+          </div>
+        ) : (
+          <EmptyState
+            title="No featured places yet"
+            description="Published places marked as featured will appear here."
+            action={
+              <Link className="button" href="/places">
+                Explore Places
+              </Link>
+            }
+          />
+        )}
       </section>
 
       <section className="flex flex-col gap-6" aria-labelledby="featured-stories-title">
@@ -83,11 +109,23 @@ export default async function Home() {
             View All Stories
           </Link>
         </div>
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {featuredStories.map((story) => (
-            <BlogCard key={story.slug} post={story} />
-          ))}
-        </div>
+        {featuredStories.length > 0 ? (
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {featuredStories.map((article) => (
+              <BlogCard key={article.slug} article={article} />
+            ))}
+          </div>
+        ) : (
+          <EmptyState
+            title="No featured stories yet"
+            description="Published stories marked as featured will appear here."
+            action={
+              <Link className="button" href="/blog">
+                Visit the Blog
+              </Link>
+            }
+          />
+        )}
       </section>
 
       <section className="flex flex-col gap-6" aria-labelledby="latest-stories-title">
@@ -99,11 +137,23 @@ export default async function Home() {
             View All Stories
           </Link>
         </div>
-        <div className="flex flex-col">
-          {LATEST_STORIES.map((post) => (
-            <LatestCard key={post.slug} post={post} />
-          ))}
-        </div>
+        {latestStories.length > 0 ? (
+          <div className="flex flex-col">
+            {latestStories.map((article) => (
+              <LatestCard key={article.slug} article={article} />
+            ))}
+          </div>
+        ) : (
+          <EmptyState
+            title="No more stories yet"
+            description="New stories will appear here as they are published."
+            action={
+              <Link className="button" href="/blog">
+                Visit the Blog
+              </Link>
+            }
+          />
+        )}
       </section>
 
       <section

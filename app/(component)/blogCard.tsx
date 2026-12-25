@@ -1,30 +1,30 @@
 import Image from "next/image";
 import Link from "next/link";
-import { formatPublishedDate, type BlogPost } from "../data/blogs";
-import { getTopicLabel } from "../data/topics";
+import { formatArticleMeta } from "../modules/format";
+import type { ArticleCardData } from "../modules/types";
 import TopicTag from "./topicTag";
 
-export default function BlogCard({ post }: { post: BlogPost }) {
+export default function BlogCard({ article }: { article: ArticleCardData }) {
   return (
     <article className="topicCard h-full overflow-hidden rounded-2xl border border-stone shadow-sm transition-shadow hover:shadow-md">
-      <Link href={`/blog/${post.slug}`} className="block h-full">
+      <Link href={`/blog/${article.slug}`} className="block h-full">
         <Image
-          src={post.image}
+          src={article.image.src}
           width={1000}
           height={750}
-          alt={`Illustration for ${post.title}`}
+          alt={article.image.alt}
           className="aspect-[4/3] w-full object-cover"
         />
         <div className="flex h-full flex-col gap-3 p-5">
           <div className="flex flex-wrap gap-2">
-            {post.topics.map((topic) => (
-              <TopicTag key={topic} label={getTopicLabel(topic)} />
+            {article.topics.map((topic) => (
+              <TopicTag key={topic.slug} label={topic.label} />
             ))}
           </div>
-          <h2 className="head-3">{post.title}</h2>
-          <p className="paragraph">{post.summary}</p>
+          <h2 className="head-3">{article.title}</h2>
+          <p className="paragraph">{article.summary}</p>
           <p className="paragraph mt-auto text-sm">
-            {formatPublishedDate(post.publishedAt)} · {post.readingMinutes} min read
+            {formatArticleMeta(article.publishedAt, article.readingMinutes)}
           </p>
         </div>
       </Link>

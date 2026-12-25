@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { NAV_LINKS } from "../data/navigation";
-import type { Topic } from "../data/topics";
+import { NAV_LINKS } from "../modules/navigation";
+import type { Topic } from "../modules/types";
 import Logo from "./logo";
 
 type FooterProps = {

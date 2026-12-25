@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import Header from "./(component)/header";
 import Footer from "./(component)/footer";
-import { getTopics } from "./data/topics";
+import { getTopics } from "./modules/topics";
 import { fontVariables } from "./fonts";
 
 export const metadata: Metadata = {

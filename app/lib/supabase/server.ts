@@ -1,7 +1,7 @@
 import "server-only";
 
 import { createClient } from "@supabase/supabase-js";
-import type { Database } from "../../data/database.types";
+import type { Database } from "../../modules/database";
 
 type SupabaseEnvName =
   | "NEXT_PUBLIC_SUPABASE_URL"

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { Topic } from "../data/topics";
+import type { Topic } from "../modules/types";
 
 type TopicCardProps = {
   topics: Topic[];
@@ -16,10 +16,10 @@ export default function TopicCard({ topics }: TopicCardProps) {
           className="topicCard overflow-hidden rounded-2xl border border-stone transition-shadow hover:shadow-md"
         >
           <Image
-            src={topic.image}
+            src={topic.image.src}
             width={1000}
             height={700}
-            alt={`${topic.label} in Iran`}
+            alt={topic.image.alt}
             className="aspect-[4/3] w-full object-cover"
           />
           <div className="flex min-h-16 items-center p-4">

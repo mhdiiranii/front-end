@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { NAV_LINKS } from "../data/navigation";
+import { NAV_LINKS } from "../modules/navigation";
 import Logo from "./logo";
 
 export default function Header() {

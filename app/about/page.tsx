@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import TopicCard from "../(component)/topicCard";
-import { getTopics } from "../data/topics";
+import { getTopics } from "../modules/topics";
 
 export const metadata: Metadata = {
   title: "About",

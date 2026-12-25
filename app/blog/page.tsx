@@ -7,12 +7,9 @@ import EmptyState from "../(component)/emptyState";
 import ListingSkeleton from "../(component)/listingSkeleton";
 import TopicFilter from "../(component)/topicFilter";
 import TopicTag from "../(component)/topicTag";
-import {
-  FEATURED_STORY,
-  formatPublishedDate,
-  getStoriesByTopic,
-} from "../data/blogs";
-import { getSelectedTopic, getTopicLabel, getTopics } from "../data/topics";
+import { filterArticlesByTopic, getArticles } from "../modules/articles";
+import { formatArticleMeta } from "../modules/format";
+import { getSelectedTopic, getTopics } from "../modules/topics";
 
 export const metadata: Metadata = {
   title: "Blog",
@@ -25,43 +22,53 @@ async function BlogResults({
   searchParams: PageProps<"/blog">["searchParams"];
 }) {
   const params = await searchParams;
-  const topics = await getTopics();
+  const [topics, articles] = await Promise.all([getTopics(), getArticles()]);
   const selectedTopic = getSelectedTopic(params.topic, topics);
   const activeTopic = topics.find((topic) => topic.slug === selectedTopic);
-  const visibleStories = getStoriesByTopic(selectedTopic);
+  const featuredStory = articles.find((article) => article.isFeatured) ?? null;
   const showFeaturedStory =
-    selectedTopic === "all" || FEATURED_STORY.topics.includes(selectedTopic);
+    featuredStory !== null &&
+    (selectedTopic === "all" ||
+      featuredStory.topics.some((topic) => topic.slug === selectedTopic));
+  const listArticles = featuredStory
+    ? articles.filter((article) => article.slug !== featuredStory.slug)
+    : articles;
+  const visibleStories = filterArticlesByTopic(listArticles, selectedTopic);
 
   return (
     <>
-      {showFeaturedStory && (
+      {featuredStory && showFeaturedStory && (
         <section className="mb-12" aria-labelledby="featured-story-title">
           <div className="grid overflow-hidden rounded-3xl border border-stone bg-white md:grid-cols-2">
             <Image
-              src={FEATURED_STORY.image}
+              src={featuredStory.image.src}
               width={1200}
               height={900}
-              alt={`Illustration for ${FEATURED_STORY.title}`}
+              alt={featuredStory.image.alt}
               className="h-full min-h-72 w-full object-cover md:min-h-[26rem]"
             />
             <div className="flex flex-col items-start gap-4 p-6 sm:p-9">
               <p className="eyebrow">Featured Story</p>
-              <div className="flex flex-wrap gap-2">
-                {FEATURED_STORY.topics.map((topic) => (
-                  <TopicTag key={topic} label={getTopicLabel(topic)} />
-                ))}
-              </div>
+              {featuredStory.topics.length > 0 && (
+                <div className="flex flex-wrap gap-2">
+                  {featuredStory.topics.map((topic) => (
+                    <TopicTag key={topic.slug} label={topic.label} />
+                  ))}
+                </div>
+              )}
               <h2 id="featured-story-title" className="head-2">
-                {FEATURED_STORY.title}
+                {featuredStory.title}
               </h2>
-              <p className="paragraph">{FEATURED_STORY.summary}</p>
+              <p className="paragraph">{featuredStory.summary}</p>
               <p className="paragraph text-sm">
-                {formatPublishedDate(FEATURED_STORY.publishedAt)} ·{" "}
-                {FEATURED_STORY.readingMinutes} min read
+                {formatArticleMeta(
+                  featuredStory.publishedAt,
+                  featuredStory.readingMinutes,
+                )}
               </p>
               <Link
                 className="button mt-2 inline-flex"
-                href={`/blog/${FEATURED_STORY.slug}`}
+                href={`/blog/${featuredStory.slug}`}
               >
                 Read the Story <span aria-hidden="true">→</span>
               </Link>
@@ -97,14 +104,18 @@ async function BlogResults({
 
         {visibleStories.length > 0 ? (
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {visibleStories.map((story) => (
-              <BlogCard key={story.slug} post={story} />
+            {visibleStories.map((article) => (
+              <BlogCard key={article.slug} article={article} />
             ))}
           </div>
         ) : (
           <EmptyState
-            title="No stories found"
-            description="There are no stories in this topic yet."
+            title={selectedTopic === "all" ? "No stories yet" : "No stories found"}
+            description={
+              selectedTopic === "all"
+                ? "Published stories will appear here once available."
+                : "There are no stories in this topic yet."
+            }
             action={
               <Link className="button" href="/blog">
                 View all stories

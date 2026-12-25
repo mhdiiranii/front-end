@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import type { SelectedTopic, Topic } from "../data/topics";
+import type { SelectedTopic, Topic } from "../modules/types";
 
 type TopicFilterProps = {
   topics: Topic[];

@@ -5,8 +5,8 @@ import EmptyState from "../(component)/emptyState";
 import ListingSkeleton from "../(component)/listingSkeleton";
 import PlaceCard from "../(component)/placeCard";
 import TopicFilter from "../(component)/topicFilter";
-import { getPlacesByTopic } from "../data/places";
-import { getSelectedTopic, getTopics } from "../data/topics";
+import { filterPlacesByTopic, getPlaces } from "../modules/places";
+import { getSelectedTopic, getTopics } from "../modules/topics";
 
 export const metadata: Metadata = {
   title: "Explore Places",
@@ -20,10 +20,10 @@ async function PlacesResults({
   searchParams: PageProps<"/places">["searchParams"];
 }) {
   const params = await searchParams;
-  const topics = await getTopics();
+  const [topics, places] = await Promise.all([getTopics(), getPlaces()]);
   const selectedTopic = getSelectedTopic(params.topic, topics);
   const activeTopic = topics.find((topic) => topic.slug === selectedTopic);
-  const visiblePlaces = getPlacesByTopic(selectedTopic);
+  const visiblePlaces = filterPlacesByTopic(places, selectedTopic);
 
   return (
     <>
@@ -59,8 +59,12 @@ async function PlacesResults({
           </div>
         ) : (
           <EmptyState
-            title="No places found"
-            description="There are no places in this topic yet."
+            title={selectedTopic === "all" ? "No places yet" : "No places found"}
+            description={
+              selectedTopic === "all"
+                ? "Published places will appear here once available."
+                : "There are no places in this topic yet."
+            }
             action={
               <Link className="button" href="/places">
                 View all places
