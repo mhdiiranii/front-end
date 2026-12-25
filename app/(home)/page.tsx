@@ -1,11 +1,35 @@
-"use client";
-
-import { useEffect } from "react";
 import TopicCard from "../(component)/topicCard";
 import Link from "next/link";
-import PlaceCard from "../(component)/placeCard";
+import PlaceCard, { type PlaceCardData } from "../(component)/placeCard";
 import BlogCard from "../(component)/blogCard";
 import LatestCard from "../(component)/latestCard";
+
+const featuredPlaces: PlaceCardData[] = [
+  {
+    slug: "shiraz",
+    name: "Shiraz",
+    location: "Fars, Iran",
+    summary: "A city of gardens, poetry and Persian heritage.",
+    image: "/home/Hero.webp",
+    topics: ["poetry-literature", "history", "culture-traditions"],
+  },
+  {
+    slug: "mount-damavand",
+    name: "Mount Damavand",
+    location: "Mazandaran, Iran",
+    summary: "A striking peak shaped by landscape and legend.",
+    image: "/home/Hero.webp",
+    topics: ["nature", "mythology"],
+  },
+  {
+    slug: "masuleh",
+    name: "Masuleh",
+    location: "Gilan, Iran",
+    summary: "A hillside village with stepped streets and mountain views.",
+    image: "/home/Hero.webp",
+    topics: ["nature", "culture-traditions"],
+  },
+];
 
 export default function Home() {
   return (
@@ -34,13 +58,15 @@ export default function Home() {
       </div>
       <div className="flex flex-col gap-6">
         <div className="flex justify-between items-center">
-          <h2 className="head-2">Featured Stories</h2>
-          <Link href={"#"} className="link">
-            View All Stories{" "}
+          <h2 className="head-2">Featured Places</h2>
+          <Link href="/places" className="link">
+            View All Places
           </Link>
         </div>
-        <div className="flex gap-2">
-          <PlaceCard />
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {featuredPlaces.map((place) => (
+            <PlaceCard key={place.slug} place={place} />
+          ))}
         </div>
       </div>
       <div className="flex flex-col gap-6">

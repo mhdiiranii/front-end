@@ -1,7 +1,7 @@
-import Link from "next/link";
-
-export default function TopicTag (){
-  return(
-    <Link className="button px-2 py-1 text-sm font-extralight rounded-full " href={"#"}>Tag</Link>
-  )
+export default function TopicTag({ label }: { label: string }) {
+  return (
+    <span className="inline-flex rounded-full bg-[#E9E5DC] px-3 py-1 text-xs font-medium text-head">
+      {label}
+    </span>
+  );
 }
