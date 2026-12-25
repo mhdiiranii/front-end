@@ -1,18 +1,12 @@
 import Link from "next/link";
-import Logo from "./logo";
+import { NAV_LINKS } from "../data/navigation";
 import { TOPICS } from "../data/topics";
-
-const exploreLinks = [
-  { href: "/", label: "Home" },
-  { href: "/places", label: "Explore Places" },
-  { href: "/blogs", label: "Blog" },
-  { href: "/about", label: "About" },
-];
+import Logo from "./logo";
 
 export default function Footer() {
   return (
     <footer className="container mx-auto w-full px-4 pb-8" aria-label="Site footer">
-      <div className="grid gap-10 border-b border-[#E9E5DC] py-10 md:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_1.2fr]">
+      <div className="grid gap-10 border-b border-stone py-10 md:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_1.2fr]">
         <div>
           <Logo className="mb-3 inline-flex items-center gap-2" />
           <p className="paragraph mb-2 font-semibold text-head">
@@ -29,7 +23,7 @@ export default function Footer() {
             Explore
           </h2>
           <ul className="flex flex-col items-start gap-3">
-            {exploreLinks.map((item) => (
+            {NAV_LINKS.map((item) => (
               <li key={item.href}>
                 <Link
                   className="font-sans text-p underline-offset-4 transition-colors hover:text-head hover:underline"

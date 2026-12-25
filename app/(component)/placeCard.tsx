@@ -1,20 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import { getTopicLabel, type TopicSlug } from "../data/topics";
+import type { PlaceCardData } from "../data/places";
+import { getTopicLabel } from "../data/topics";
 import TopicTag from "./topicTag";
-
-export type PlaceCardData = {
-  slug: string;
-  name: string;
-  location: string;
-  summary: string;
-  image: string;
-  topics: TopicSlug[];
-};
 
 export default function PlaceCard({ place }: { place: PlaceCardData }) {
   return (
-    <article className="topicCard h-full overflow-hidden rounded-2xl border border-[#E9E5DC] shadow-sm transition-shadow hover:shadow-md">
+    <article className="topicCard h-full overflow-hidden rounded-2xl border border-stone shadow-sm transition-shadow hover:shadow-md">
       <Link href={`/places/${place.slug}`} className="block">
         <Image
           src={place.image}

@@ -1,27 +1,26 @@
+import type { Metadata } from "next";
 import "./globals.css";
 import Header from "./(component)/header";
-import { DM_Sans, DM_Serif_Display } from "next/font/google";
 import Footer from "./(component)/footer";
+import { fontVariables } from "./fonts";
 
-const dmSans = DM_Sans({
-  variable: "--font-dm-sans",
-  subsets: ["latin"],
-});
-
-const dmSerif = DM_Serif_Display({
-  variable: "--font-dm-serif",
-  subsets: ["latin"],
-  weight: "400",
-});
+export const metadata: Metadata = {
+  title: {
+    default: "Roam Iran — Where Places Tell Stories",
+    template: "%s | Roam Iran",
+  },
+  description:
+    "A travel magazine exploring Iran through its places, people and stories.",
+};
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${dmSans.variable} ${dmSerif.variable}`}>
-      <body className="flex flex-col">
+    <html lang="en" className={fontVariables}>
+      <body className="flex min-h-screen flex-col bg-background text-head">
         <Header />
-        <div className="container mx-auto ">{children}</div>
-        <div className="border-t border-p mt-14">
-          <Footer/>
+        <div className="container mx-auto flex-1">{children}</div>
+        <div className="mt-14 border-t border-stone">
+          <Footer />
         </div>
       </body>
     </html>

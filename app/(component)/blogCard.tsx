@@ -6,8 +6,8 @@ import TopicTag from "./topicTag";
 
 export default function BlogCard({ post }: { post: BlogPost }) {
   return (
-    <article className="topicCard h-full overflow-hidden rounded-2xl border border-[#E9E5DC] shadow-sm transition-shadow hover:shadow-md">
-      <Link href={`/blogs/${post.slug}`} className="block h-full">
+    <article className="topicCard h-full overflow-hidden rounded-2xl border border-stone shadow-sm transition-shadow hover:shadow-md">
+      <Link href={`/blog/${post.slug}`} className="block h-full">
         <Image
           src={post.image}
           width={1000}

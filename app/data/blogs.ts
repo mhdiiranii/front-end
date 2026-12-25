@@ -1,4 +1,4 @@
-import type { TopicSlug } from "./topics";
+import type { SelectedTopic, TopicSlug } from "./topics";
 
 export type BlogPost = {
   slug: string;
@@ -123,6 +123,22 @@ export const BLOGS: BlogPost[] = [
     isFeatured: false,
   },
 ];
+
+export const FEATURED_STORY = BLOGS.find((post) => post.isFeatured) ?? BLOGS[0];
+
+export const LATEST_STORIES = BLOGS.filter((post) => !post.isFeatured).slice(0, 3);
+
+export function getBlogBySlug(slug: string) {
+  return BLOGS.find((post) => post.slug === slug);
+}
+
+export function getStoriesByTopic(topic: SelectedTopic) {
+  return BLOGS.filter(
+    (post) =>
+      post.slug !== FEATURED_STORY.slug &&
+      (topic === "all" || post.topics.includes(topic)),
+  );
+}
 
 export function formatPublishedDate(date: string) {
   return new Intl.DateTimeFormat("en-US", {

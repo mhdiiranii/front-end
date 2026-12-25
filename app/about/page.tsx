@@ -1,6 +1,13 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import TopicCard from "../(component)/topicCard";
+
+export const metadata: Metadata = {
+  title: "About",
+  description:
+    "Learn about Roam Iran, a travel magazine exploring Iran through its places, people and stories.",
+};
 
 const editorialPrinciples = [
   {
@@ -31,11 +38,9 @@ export default function AboutPage() {
         <span aria-current="page">About</span>
       </nav>
 
-      <section className="grid overflow-hidden rounded-3xl border border-[#E9E5DC] bg-white lg:grid-cols-[0.9fr_1.1fr]">
+      <section className="grid overflow-hidden rounded-3xl border border-stone bg-white lg:grid-cols-[0.9fr_1.1fr]">
         <div className="flex flex-col items-start justify-center gap-5 p-7 sm:p-12">
-          <p className="font-sans text-sm font-semibold uppercase tracking-[0.16em] text-button">
-            About the Journal
-          </p>
+          <p className="eyebrow">About the Journal</p>
           <h1 className="head-2">About Roam Iran</h1>
           <p className="paragraph max-w-xl text-lg">
             A travel magazine exploring Iran through its places, people and
@@ -94,7 +99,7 @@ export default function AboutPage() {
           {editorialPrinciples.map((principle) => (
             <article
               key={principle.title}
-              className="rounded-2xl border border-[#E9E5DC] bg-white p-6"
+              className="rounded-2xl border border-stone bg-white p-6"
             >
               <h3 className="head-4 mb-3">{principle.title}</h3>
               <p className="paragraph">{principle.description}</p>
@@ -109,12 +114,12 @@ export default function AboutPage() {
           Find a destination or read the latest stories from Iran.
         </p>
         <div className="flex flex-wrap gap-3">
-          <Link className="button bg-white text-head hover:bg-[#E9E5DC]" href="/places">
+          <Link className="button bg-white text-head hover:bg-stone" href="/places">
             Explore Places
           </Link>
           <Link
             className="inline-flex items-center rounded-2xl border border-white px-6 py-4 font-sans text-white transition-colors hover:bg-white hover:text-head"
-            href="/blogs"
+            href="/blog"
           >
             Visit the Blog
           </Link>

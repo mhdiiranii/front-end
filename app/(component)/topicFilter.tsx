@@ -1,27 +1,38 @@
 "use client";
 
-import { TOPICS } from "../data/topics";
-import type { SelectedTopic } from "../hooks/useTopicFilter";
+import { useRouter } from "next/navigation";
+import { TOPICS, type SelectedTopic } from "../data/topics";
 
 type TopicFilterProps = {
   selectedTopic: SelectedTopic;
-  onSelect: (topic: SelectedTopic) => void;
+  basePath: string;
 };
 
-export default function TopicFilter({ selectedTopic, onSelect }: TopicFilterProps) {
+export default function TopicFilter({ selectedTopic, basePath }: TopicFilterProps) {
+  const router = useRouter();
+
   const buttonClass = (isActive: boolean) =>
     `rounded-full border px-4 py-2 font-sans text-sm transition-colors ${
       isActive
         ? "border-button bg-button text-white"
-        : "border-[#E9E5DC] bg-white text-head hover:border-button"
+        : "border-stone bg-white text-head hover:border-button"
     }`;
+
+  const selectTopic = (topic: SelectedTopic) => {
+    if (topic === selectedTopic) {
+      return;
+    }
+
+    const nextUrl = topic === "all" ? basePath : `${basePath}?topic=${topic}`;
+    router.replace(nextUrl, { scroll: false });
+  };
 
   return (
     <nav className="flex flex-wrap gap-2" aria-label="Filter by topic">
       <button
         aria-pressed={selectedTopic === "all"}
         className={buttonClass(selectedTopic === "all")}
-        onClick={() => onSelect("all")}
+        onClick={() => selectTopic("all")}
         type="button"
       >
         All
@@ -34,7 +45,7 @@ export default function TopicFilter({ selectedTopic, onSelect }: TopicFilterProp
             key={topic.slug}
             aria-pressed={isActive}
             className={buttonClass(isActive)}
-            onClick={() => onSelect(topic.slug)}
+            onClick={() => selectTopic(topic.slug)}
             type="button"
           >
             {topic.label}

@@ -9,7 +9,7 @@ export default function TopicCard() {
         <Link
           key={topic.slug}
           href={`/places?topic=${topic.slug}`}
-          className="topicCard overflow-hidden rounded-2xl border border-[#E9E5DC] transition-shadow hover:shadow-md"
+          className="topicCard overflow-hidden rounded-2xl border border-stone transition-shadow hover:shadow-md"
         >
           <Image
             src="/home/Hero.webp"

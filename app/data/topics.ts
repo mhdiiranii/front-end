@@ -9,8 +9,22 @@ export const TOPICS = [
 
 export type TopicSlug = (typeof TOPICS)[number]["slug"];
 
+export type SelectedTopic = TopicSlug | "all";
+
 export function isTopicSlug(value: string | null): value is TopicSlug {
   return TOPICS.some((topic) => topic.slug === value);
+}
+
+export function getSelectedTopic(
+  value: string | string[] | undefined,
+): SelectedTopic {
+  const topic = Array.isArray(value) ? value[0] : value;
+
+  if (typeof topic === "string" && isTopicSlug(topic)) {
+    return topic;
+  }
+
+  return "all";
 }
 
 export function getTopicLabel(slug: TopicSlug) {
