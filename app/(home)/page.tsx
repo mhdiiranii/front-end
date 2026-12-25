@@ -3,6 +3,7 @@ import Link from "next/link";
 import PlaceCard, { type PlaceCardData } from "../(component)/placeCard";
 import BlogCard from "../(component)/blogCard";
 import LatestCard from "../(component)/latestCard";
+import { BLOGS } from "../data/blogs";
 
 const featuredPlaces: PlaceCardData[] = [
   {
@@ -30,6 +31,8 @@ const featuredPlaces: PlaceCardData[] = [
     topics: ["nature", "culture-traditions"],
   },
 ];
+
+const featuredStories = BLOGS.filter((story) => story.isFeatured);
 
 export default function Home() {
   return (
@@ -72,12 +75,14 @@ export default function Home() {
       <div className="flex flex-col gap-6">
         <div className="flex justify-between items-center">
           <h2 className="head-2">Featured Stories</h2>
-          <Link href={"#"} className="link">
-            View All Stories{" "}
+          <Link href="/blogs" className="link">
+            View All Stories
           </Link>
         </div>
-        <div className="flex gap-2 justify-between">
-          <BlogCard />
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {featuredStories.map((story) => (
+            <BlogCard key={story.slug} post={story} />
+          ))}
         </div>
       </div>
       <div className="flex flex-col gap-6">

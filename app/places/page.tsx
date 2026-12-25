@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Link from "next/link";
 import PlaceCard, { type PlaceCardData } from "../(component)/placeCard";
-import { isTopicSlug, TOPICS, type TopicSlug } from "../data/topics";
+import TopicFilter from "../(component)/topicFilter";
+import { TOPICS } from "../data/topics";
+import { useTopicFilter } from "../hooks/useTopicFilter";
 
 const places: PlaceCardData[] = [
   {
@@ -81,37 +82,12 @@ const places: PlaceCardData[] = [
 ];
 
 export default function PlacesPage() {
-  const [selectedTopic, setSelectedTopic] = useState<TopicSlug | "all">("all");
-
-  useEffect(() => {
-    const syncTopicFromUrl = () => {
-      const topicFromUrl = new URLSearchParams(window.location.search).get("topic");
-      setSelectedTopic(isTopicSlug(topicFromUrl) ? topicFromUrl : "all");
-    };
-
-    syncTopicFromUrl();
-    window.addEventListener("popstate", syncTopicFromUrl);
-
-    return () => window.removeEventListener("popstate", syncTopicFromUrl);
-  }, []);
+  const { selectedTopic, selectTopic } = useTopicFilter();
 
   const activeTopic = TOPICS.find((topic) => topic.slug === selectedTopic);
   const visiblePlaces = activeTopic
     ? places.filter((place) => place.topics.includes(activeTopic.slug))
     : places;
-
-  const selectTopic = (topicSlug: TopicSlug | "all") => {
-    setSelectedTopic(topicSlug);
-
-    const nextUrl = new URL(window.location.href);
-    if (topicSlug === "all") {
-      nextUrl.searchParams.delete("topic");
-    } else {
-      nextUrl.searchParams.set("topic", topicSlug);
-    }
-
-    window.history.pushState(null, "", `${nextUrl.pathname}${nextUrl.search}${nextUrl.hash}`);
-  };
 
   return (
     <main className="w-full px-4 pb-16 pt-8">
@@ -137,39 +113,7 @@ export default function PlacesPage() {
         <h2 id="topic-filter-title" className="mb-4 font-display text-xl font-semibold text-head">
           Filter by Topic
         </h2>
-        <nav className="flex flex-wrap gap-2" aria-label="Filter places by topic">
-          <button
-            aria-pressed={selectedTopic === "all"}
-            className={`rounded-full border px-4 py-2 font-sans text-sm transition-colors ${
-              selectedTopic === "all"
-                ? "border-button bg-button text-white"
-                : "border-[#E9E5DC] bg-white text-head hover:border-button"
-            }`}
-            onClick={() => selectTopic("all")}
-            type="button"
-          >
-            All
-          </button>
-          {TOPICS.map((topic) => {
-            const isActive = selectedTopic === topic.slug;
-
-            return (
-              <button
-                key={topic.slug}
-                aria-pressed={isActive}
-                className={`rounded-full border px-4 py-2 font-sans text-sm transition-colors ${
-                  isActive
-                    ? "border-button bg-button text-white"
-                    : "border-[#E9E5DC] bg-white text-head hover:border-button"
-                }`}
-                onClick={() => selectTopic(topic.slug)}
-                type="button"
-              >
-                {topic.label}
-              </button>
-            );
-          })}
-        </nav>
+        <TopicFilter selectedTopic={selectedTopic} onSelect={selectTopic} />
       </section>
 
       <section aria-labelledby="places-list-title">
