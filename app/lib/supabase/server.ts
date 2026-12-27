@@ -19,10 +19,6 @@ function readEnv(name: SupabaseEnvName) {
   return value;
 }
 
-/**
- * Read-only Supabase client for Server Components and server-side data
- * functions. Uses the publishable key, so RLS decides what can be read.
- */
 export function createSupabaseServerClient() {
   return createClient<Database>(
     readEnv("NEXT_PUBLIC_SUPABASE_URL"),

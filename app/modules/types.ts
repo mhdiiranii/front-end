@@ -1,10 +1,3 @@
-/**
- * Display types shared between data modules and UI components.
- *
- * They are intentionally independent from the Supabase table types so
- * components never depend on database rows, column names or query shapes.
- */
-
 export type ImageData = {
   src: string;
   alt: string;

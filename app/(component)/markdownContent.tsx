@@ -12,13 +12,6 @@ type MarkdownContentProps = {
   className?: string;
 };
 
-/**
- * Minimal server-side Markdown renderer for database content.
- *
- * Supports headings, paragraphs, lists, blockquotes and basic inline styles.
- * Markdown image syntax is intentionally skipped because illustrations are
- * rendered from the `media` relations (`place_gallery` / `article_media`).
- */
 export default function MarkdownContent({
   markdown,
   className,

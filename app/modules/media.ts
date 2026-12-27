@@ -1,8 +1,6 @@
 import type { MediaRow } from "./database";
 import type { ImageData } from "./types";
 
-// Uploaded media files are not available in Storage yet, so every image falls
-// back to the local hero while text metadata still comes from `media` rows.
 const FALLBACK_IMAGE = "/home/Hero.webp";
 
 type MediaMetadata = Pick<

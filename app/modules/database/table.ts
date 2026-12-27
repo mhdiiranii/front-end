@@ -1,9 +1,3 @@
-/**
- * Shape of one Supabase table definition.
- *
- * `Update` is always a partial of `Row`; `Insert` is built per table with
- * `OptionalColumns` so required and defaulted columns stay explicit.
- */
 export type OptionalColumns<
   Row extends Record<string, unknown>,
   Keys extends keyof Row,
