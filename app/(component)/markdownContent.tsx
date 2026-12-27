@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
+import Image from "next/image";
+import { getMediaPublicUrl } from "../modules/media";
 
-const IMAGE_LINE = /^!\[[^\]]*\]\([^)]+\)$/;
+const IMAGE_LINE = /^!\[([^\]]*)\]\(([^)]+)\)$/;
 const HEADING_LINE = /^(#{1,6})\s+(.+)$/;
 const UNORDERED_ITEM = /^[-*]\s+(.+)$/;
 const ORDERED_ITEM = /^\d+\.\s+(.+)$/;
@@ -28,7 +30,33 @@ function parseBlocks(markdown: string) {
   while (index < lines.length) {
     const line = lines[index].trim();
 
-    if (!line || IMAGE_LINE.test(line)) {
+    if (!line) {
+      index += 1;
+      continue;
+    }
+
+    const image = line.match(IMAGE_LINE);
+
+    if (image) {
+      const src = getMediaPublicUrl(image[2]) ?? image[2];
+
+      blocks.push(
+        <figure key={key++} className="my-6 overflow-hidden rounded-2xl">
+          <Image
+            src={src}
+            alt={image[1]}
+            width={1200}
+            height={800}
+            unoptimized
+            className="h-auto w-full object-cover"
+          />
+          {image[1] ? (
+            <figcaption className="paragraph mt-2 text-sm text-muted">
+              {image[1]}
+            </figcaption>
+          ) : null}
+        </figure>,
+      );
       index += 1;
       continue;
     }
